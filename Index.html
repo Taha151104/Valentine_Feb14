@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font for romantic script -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating petals */
+    .petal {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #f16076;
+      border-radius: 60%;
+      opacity: 0.7;
+      animation: float 2s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(-100vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    .card {
+      width: 350px;
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .card img {
+      width: 120px;
+      margin-bottom: 15px;
+    }
+
+    .name {
+      font-size: 20px;
+      color: #ff4d6d;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .question {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d6d, #ff1e56);
+      color: white;
+      padding: 12px 40px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 0, 80, 0.4);
+      transition: 0.3s;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+    }
+
+     .buttons {
+  position: relative;
+  margin-top: 10px;
+}
+
+.btn-no {
+  position: fixed;  /* allows full screen movement */
+  background: white;
+  color: #555;
+  font-size: 14px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #eee;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  z-index: 9999;
+}
+
+.no-message {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #ff4d6d;
+  min-height: 18px;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.no-message.show {
+  opacity: 1;
+}
+
+
+    .hidden {
+      display: none;
+    }
+
+    .success {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #ff4d6d;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Petals -->
+<script>
+  for (let i = 0; i < 20; i++) {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+  }
+</script>
+
+<div class="card" id="card">
+  <img src="https://www.gifcen.com/wp-content/uploads/2025/02/valentines-day-gif-6.gif" alt="cute">
+
+  <div class="name" id="nameText"></div>
+
+  <div class="question">
+    Will you be my<br>valentine? ❤️
+  </div>
+
+  <button class="btn-yes" id="yesBtn">Yes 💖</button>
+  <span class="btn-no" id="noBtn">No 🙈</span>
+
+   <div class="no-message" id="noMessage"></div>
+</div>
+
+
+<div class="card hidden" id="successCard">
+  <div class="success">
+    <img src="pic.jpeg" alt="Valentine">
+ <br>
+    I knew it!! ❤️<br>
+    <h6>Congratulation! you are my first valentine and I'm so happy to have you in my life! 🥰</h6>
+  </div>
+  <h6>Agar ijazat ho to main aap ko roz duaon mein yaad rakhna chahta hoon.🤍</h6>
+</div>
+
+<script>
+  // Personalize name
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name") || "Hey Neha";
+  document.getElementById("nameText").innerText = name + " 💖";
+
+  // Running No button
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250;
+    const y = Math.random() * 200;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Yes button click
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("card").classList.add("hidden");
+    document.getElementById("successCard").classList.remove("hidden");
+  });
+</script>
+
+</body>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const noBtn = document.getElementById("noBtn");
+  const noMessage = document.getElementById("noMessage");
+
+  const messages = [
+    "Are you sure? 🥺",
+    "That hurts my feelings 😢",
+    "Please don’t do this 💔",
+    "You can’t escape fate 💘",
+    "Press yes instead 😌",
+    "Why are you running? 😭"
+  ];
+
+  function moveButton() {
+
+    if (!noBtn || !noMessage) return;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    const randomIndex = Math.floor(Math.random() * messages.length);
+    noMessage.innerText = messages[randomIndex];
+    noMessage.classList.add("show");
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+});
+
+</script>
+
+
+</html>
